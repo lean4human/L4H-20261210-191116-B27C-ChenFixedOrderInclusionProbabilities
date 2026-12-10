@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191116-B27C-ChenFixedOrderInclusionProbabilities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a positive integer $r$. Show that there exist finite populations $U_m$ with real values $y_m(i)$ for $i\\in U_m$, sample sizes $1\\le n_m\\le N_m:=|U_m|$, and pairs of sampling designs $P_m,Q_m$ on the same space $\\mathcal S_m=\\{S\\subseteq U_m:|S|=n_m\\}$. Require $n_m\\to\\infty$ and $N_m\\to\\infty$. For every $m$ and every $A\\subseteq U_m$ with $|A|\\le r$, require exact agreement\n$$P_m(\\{S\\in\\mathcal S_m:A\\subseteq S\\})=Q_m(\\{S\\in\\mathcal S_m:A\\subseteq S\\}).$$\nUse the same centered and scaled sample mean in both designs,\n$$T_m(S)=\\sqrt{n_m}\\left(\\frac{1}{n_m}\\sum_{i\\in S}y_m(i)-\\frac{1}{N_m}\\sum_{i\\in U_m}y_m(i)\\right).$$\nShow that the laws of $T_m$ under $P_m$ and $Q_m$ converge weakly to real probability laws $\\mu$ and $\\nu$, respectively, with $\\mu\\ne\\nu$.",
+          "title": "Chen's fixed-order inclusion probability conjecture",
+          "value": "The question asks how much finite-order inclusion information can determine about the weak limit of an estimator, even when the two sampling designs agree exactly at every stage."
+        },
+        "zh": {
+          "statement": "任取正整数 $r$。证明存在有限总体 $U_m$、每个单位 $i\\in U_m$ 的实数取值 $y_m(i)$、样本量 $1\\le n_m\\le N_m:=|U_m|$，以及定义在同一固定样本量空间 $\\mathcal S_m=\\{S\\subseteq U_m:|S|=n_m\\}$ 上的两种抽样设计 $P_m,Q_m$。要求 $n_m\\to\\infty$ 且 $N_m\\to\\infty$。对每个 $m$ 和每个满足 $|A|\\le r$ 的 $A\\subseteq U_m$，要求包含概率精确相等：\n$$P_m(\\{S\\in\\mathcal S_m:A\\subseteq S\\})=Q_m(\\{S\\in\\mathcal S_m:A\\subseteq S\\}).$$\n两种设计使用同一个中心化并缩放的样本均值：\n$$T_m(S)=\\sqrt{n_m}\\left(\\frac{1}{n_m}\\sum_{i\\in S}y_m(i)-\\frac{1}{N_m}\\sum_{i\\in U_m}y_m(i)\\right).$$\n证明 $T_m$ 在 $P_m$ 和 $Q_m$ 下的分布分别弱收敛到实数上的概率分布 $\\mu$ 和 $\\nu$，且 $\\mu\\ne\\nu$。",
+          "title": "Chen 的固定阶包含概率猜想",
+          "value": "这一问题检验有限阶包含概率对估计量弱极限的约束力。两种设计在每个阶段的低阶包含概率都可以精确一致，而估计量的极限分布仍可不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jiahua Chen"
+        ],
+        "locator": "arXiv:2610.09168v1, §1, p. 3, final paragraph, and §6, p. 17, final paragraph.",
+        "path": "README.md",
+        "prior_credit": "Jiahua Chen posed the all-fixed-orders conjecture and proved its order-two case in Theorem 4.1. TrureTuring contributors supplied the full fixed-order witness in fixedOrderWitness_holds, using a uniform baseline on balanced populations and a tilt preserving the inclusion probabilities.",
+        "revision": "84fe8bc7dd1dd26dcf6d521264ad8055fbfa6a60",
+        "sha256": "b7a558a6978fe2769cb83f8d404c4f266cdc07bcc3f14673a8a3b963bab1b9ee"
+      },
+      "state": "preparing",
+      "target_digest": "bf79c7116fb58fa61074260159f1b17cf627f4383115d92ba1cab5957656b012"
+    }
+  }
 }
