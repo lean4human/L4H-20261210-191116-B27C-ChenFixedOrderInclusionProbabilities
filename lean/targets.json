@@ -24,6 +24,30 @@
           "value": "这一问题检验有限阶包含概率对估计量弱极限的约束力。两种设计在每个阶段的低阶包含概率都可以精确一致，而估计量的极限分布仍可不同。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes order one. At every order the empty containment event has probability one, and events with more specified units than sample slots have probability zero. A full-population sample can occur at a single stage. The strict size bound from below makes both denominators positive.",
+        "correspondence": {
+          "conclusion": "The laws of the same statistic under the two designs converge weakly to two real probability measures. Their inequality establishes the insufficiency claimed for that order.",
+          "correspondence": "Finite types and their Fintype instances give indexed finite populations. The finset subtype gives the shared sample space. Applied measure masses give inclusion probabilities, and ProbabilityMeasure.map and its weak topology give convergence of the two estimator laws.",
+          "definitions": "A design is a probability measure on the fixed-cardinality subsets of the current finite population. Inclusion means joint containment of all units of A. The statistic multiplies the difference of the sample and population means by the square root of the sample size.",
+          "hypotheses": "The positive natural order is selected before the population, values, sample sizes and laws. At every stage the sample size is positive and bounded above by the population size. Both sizes diverge and exact agreement covers every finite set of cardinality at most the fixed order.",
+          "reviewer": "site-review-UDNn_Eyobt5tE4XWDNdjVfghA_Yk3-DeL3wTI8ysWLU",
+          "scope": "The frozen proposition asserts existence for every positive fixed order, as in the two conjecture passages. Chen’s Theorem 4.1 is the order-two instance via centered sample totals. The pinned Trureturing theorem provides a uniform baseline witness for the full fixed-order range.",
+          "source_statement": "The original question is Chen’s fixed-order conjecture in §1, page 3, repeated in §6, page 17, of arXiv:2610.09168v1. For each fixed order it asks whether agreement through that order fails to determine the limiting distribution of a sampling estimator."
+        },
+        "dependencies": "The target imports Mathlib and uses finite sums, real square root, probability measures and filter convergence. The proof bridge imports the fixed FixedOrderWitness module. The recorded proof uses the same-sample density bridge, the Gaussian baseline, and continuity and separation of the tilted law.",
+        "domains": "Stage and order indices and sample sizes are natural numbers. Unit values and limiting estimator laws are real. Measurability of the estimator and containment events uses the discrete measurable sample space.",
+        "evidence": {
+          "audit_sha256": "896efbd04796b1e0410687a67ca6098444c63a8be791cae7bd6f176a78f39969",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c607707e1ff89fb6a4b1a91c977b5d99bf1dbe45282928207781c9e86ced1dee"
+        },
+        "nonvacuity": "The fixed witness uses two strata of size n_m cubed with values plus and minus one and n_m equal to (m+1) squared. Its sample space is nonempty even at m=0. One law is the uniform baseline with a standard Gaussian limit, and the tilted limit is proved distinct.",
+        "preparer": "site-publication-84fe8bc7dd1dd26dcf6d521264ad8055fbfa6a60",
+        "reviewer": "site-review-UDNn_Eyobt5tE4XWDNdjVfghA_Yk3-DeL3wTI8ysWLU",
+        "source_sha256": "b7a558a6978fe2769cb83f8d404c4f266cdc07bcc3f14673a8a3b963bab1b9ee",
+        "target_digest": "bf79c7116fb58fa61074260159f1b17cf627f4383115d92ba1cab5957656b012"
+      },
       "source": {
         "authors": [
           "Jiahua Chen"
@@ -34,7 +58,7 @@
         "revision": "84fe8bc7dd1dd26dcf6d521264ad8055fbfa6a60",
         "sha256": "b7a558a6978fe2769cb83f8d404c4f266cdc07bcc3f14673a8a3b963bab1b9ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf79c7116fb58fa61074260159f1b17cf627f4383115d92ba1cab5957656b012"
     }
   }
