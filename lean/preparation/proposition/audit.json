@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one is covered by the outer quantifier. The zero order would impose only an empty-event equality and is outside the stated positive order range.",
+      "clause": "fixed-positive-order-and-populations",
+      "conclusion": "For every chosen order the goal is to produce a sequence on which the two designs can be compared on the same sets and the same estimator.",
+      "definitions": "U m is the type of units and populationFintype m makes it finite. The term y m assigns a real value to each unit and does not require values to distinguish units.",
+      "dependencies": "The target uses Nat, Fintype and real values. The adapter supplies Population, the inferred finite-type instances, sampleSize and populationValue.",
+      "hypotheses": "Fixing r means using one natural number for the whole sequence. Positive orders are the ones used for joint inclusion of distinct units in Theorem 2.1.",
+      "nonvacuity": "The fixed witness uses actual finite population types with two nonempty strata at the first stage. It supplies designs for every positive r.",
+      "quantifiers": "For every positive natural r the target asks for an entire sequence of data indexed by m. The populations, sizes, values and laws are inside the existential scope of that r.",
+      "scope_and_credit": "Chen proposed the all-fixed-orders question in Sections 1 and 6. The repository’s construction supplies the quantified witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities allow a size-one sample and a full-population sample at a stage. The full-population sample space is then a singleton.",
+      "clause": "growth-and-valid-sizes",
+      "conclusion": "Both sample and population sizes tend to infinity as the stages progress, in the finite-population asymptotic setting used by Chen.",
+      "definitions": "N_m is the cardinality of U_m computed using its selected Fintype instance. AtTop convergence of natural sizes means eventual growth past each fixed bound.",
+      "dependencies": "The two Tendsto facts come from fixedOrderWitness. The adapter uses sampleSize_pos, sampleSize_le_stratumSize and finite product cardinality for admissibility.",
+      "hypotheses": "The prescribed size lies between one and the stage population size, inclusive. This admits fixed-size sampling and makes the denominators nonzero.",
+      "nonvacuity": "The fixed witness supplies n_m equal to (m+1) squared with population size twice n_m cubed. Growth and the bounds hold for that sequence.",
+      "quantifiers": "The two divergence clauses quantify over the same natural sequence index. The capacity inequalities hold for every stage m.",
+      "scope_and_credit": "The source uses divergent sample and population sizes. The frozen target allows the sequence to be chosen freely subject to the stated bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n_m equals N_m the space has just one sample, so both designs agree at that stage. Distinct limits concern the sequence as a whole.",
+      "clause": "shared-fixed-size-designs",
+      "conclusion": "The two design sequences are probability laws on common sample spaces and can be applied to exactly the same containment events and test statistic.",
+      "definitions": "ChenFixedSizeSample is the subtype of finsets with card equal to n m. ProbabilityMeasure makes each design have total mass one on these samples.",
+      "dependencies": "Mathlib supplies the probability-measure type and the measurable structure of the finset subtype. The upstream Sample type unfolds to the same subtype.",
+      "hypotheses": "A sample contains distinct population units and has the prescribed cardinality. The stage bounds give a nonempty common sample space.",
+      "nonvacuity": "The fixed witness gives a uniform probability measure on the fixed-size sample space and a probability measure obtained by tilting it.",
+      "quantifiers": "For each fixed order the existentially chosen P and Q assign one probability law to every stage. Both laws use the same U m and n m.",
+      "scope_and_credit": "Fixed-size sampling is the setting of Chen’s construction. A uniform baseline is a property of the pinned formal witness and fits the existential target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At A empty the event is the entire sample space with mass one. If A.card exceeds n m, the event is empty and both masses vanish.",
+      "clause": "exact-inclusion-through-order",
+      "conclusion": "The required agreement is exact probability equality at every stage, which expresses agreement of all joint inclusions through r.",
+      "definitions": "The set expression {S | A ⊆ S.val} contains the fixed-size samples including all units of A. The applied P and Q measures give its two probabilities.",
+      "dependencies": "The target uses finite-set inclusion and applied probability measures coerced to Measure. The adapter aligns the event using the upstream definition inclusion.",
+      "hypotheses": "The bound is inclusive and includes all lower orders. Probabilities concern the same event for the two designs at each stage.",
+      "nonvacuity": "The upstream statement proves this equality for arbitrary A at every stage and every permitted order. Its event definition unfolds to the frozen event.",
+      "quantifiers": "For every m and every Finset A of U m the equality must hold whenever the cardinality of A is at most the selected fixed r.",
+      "scope_and_credit": "The arbitrary fixed-order quantifier is Chen’s conjecture. Theorem 2.1 establishes the meaning of the event and the exact stagewise agreement mechanism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula is defined at sample size one. On a full-population sample the two means coincide, yielding zero for that stage.",
+      "clause": "common-centered-scaled-mean",
+      "conclusion": "Both maps in the limit clauses use this statistic. The square-root factor multiplies the entire difference of the two means.",
+      "definitions": "The definition subtracts the full-population mean from the sample mean and applies the factor sqrt n_m. Its sums range over the sample finset and the whole Fintype, respectively.",
+      "dependencies": "Mathlib provides Real.sqrt, finite sums and real division. The proof uses definitional unfolding of chenCenteredSampleMean, estimator and populationMean.",
+      "hypotheses": "Population values are real and both denominators are positive by the size bounds. The expression uses population-mean centering regardless of the design.",
+      "nonvacuity": "The source uses a common sample total on centered populations. With free real values, scaling the population values by sqrt n_m identifies that centered total with the frozen normalization.",
+      "quantifiers": "At each stage the statistic is a single real function of a sample. The stage’s values and sample size are shared between the designs.",
+      "scope_and_credit": "Chen’s setup defines both means, and Theorem 4.1 uses sample totals on a centered population. The normalization is the formal statement’s choice of common statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weak convergence is in the space of probability laws on the real line, so both limits have mass one. A common limit would fail the separation clause.",
+      "clause": "weak-convergence-and-separation",
+      "conclusion": "The final Lean clause ν ≠ μ is symmetric to the prose μ ≠ ν. Thus the conjunction asserts the existence of distinct limits for the chosen order.",
+      "definitions": "ProbabilityMeasure.map gives the law of the common real statistic. Tendsto from atTop to the probability-measure neighborhoods expresses weak convergence.",
+      "dependencies": "The adapter unfolds the common statistic in the two map limits and reuses the upstream separation proof with μ specialized to standardGaussian.",
+      "hypotheses": "The matching law families share the sample space and the same estimator. Existence of each real weak limit is an explicit obligation.",
+      "nonvacuity": "The pinned theorem supplies standardGaussian for P and a tilted real law for Q, with explicit convergence facts and a proof of inequality.",
+      "quantifiers": "Each fixed r has two existentially chosen limiting real probability measures. Both limits are taken over the same stages, with P assigned μ and Q assigned ν.",
+      "scope_and_credit": "Chen’s conjecture asks for failure of a common limiting distribution. His paper gives two specific sample-total laws at order two, and the pinned theorem supplies witnesses at all positive orders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c607707e1ff89fb6a4b1a91c977b5d99bf1dbe45282928207781c9e86ced1dee",
+  "repository": "lean4human/L4H-20261210-191116-B27C-ChenFixedOrderInclusionProbabilities",
+  "reviewer_operation": "site-review-UDNn_Eyobt5tE4XWDNdjVfghA_Yk3-DeL3wTI8ysWLU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s sole distinct unresolved conjecture is the fixed-order question at the end of §1, repeated at the end of §6. It asks for failure of determination for every fixed order. The clauses account for the full positive-order quantifier, the shared finite populations and real unit values, the common fixed sample sizes and their growth, and the two probability designs. They also account for containment-event equality at every stage, the common estimator, both weak limits and their inequality. The normalization uses the sample and population means from §1. The free real population values allow the centered sample-total scale of Theorem 4.1. The earlier §1 question on second-order agreement and asymptotic normality is answered in Theorem 4.1. Theorem 2.1 establishes inclusion matching for block designs. The broader search for general central-limit conditions and the numerical discussion in §5 supply context for the single fixed-order conjecture.",
+  "source_digest": "b7a558a6978fe2769cb83f8d404c4f266cdc07bcc3f14673a8a3b963bab1b9ee",
+  "target_id": "proposition"
+}
