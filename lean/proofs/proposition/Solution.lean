@@ -16,8 +16,12 @@ theorem wishpool_solution : wishpool_target_prop := by
     refine ⟨sampleSize_pos m, ?_⟩
     simp only [Population, Fintype.card_prod, Fintype.card_fin]
     exact (sampleSize_le_stratumSize m).trans (by omega)
+  have hEstimator (m : ℕ) :
+      estimator m = chenCenteredSampleMean (sampleSize m) (populationValue m) := by
+    funext S
+    rfl
   refine ⟨Population, fun _ => inferInstance, sampleSize, populationValue,
     hSize, hPopulation, hValid, P, Q, standardGaussian, ν, ?_, ?_, ?_, hNe⟩
   · simpa only [inclusion] using hMatch
-  · simpa only [chenCenteredSampleMean, estimator, populationMean] using hP
-  · simpa only [chenCenteredSampleMean, estimator, populationMean] using hQ
+  · exact hP.congr (fun m => congrArg (fun f => (P m).map f) (hEstimator m))
+  · exact hQ.congr (fun m => congrArg (fun f => (Q m).map f) (hEstimator m))
